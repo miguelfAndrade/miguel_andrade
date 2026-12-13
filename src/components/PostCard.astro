@@ -1,0 +1,47 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+
+const postURL =
+  `${import.meta.env.BASE_URL}blog/${post.id}/`;
+
+const formattedDate = post.data.pubDate.toLocaleDateString(
+  'en-GB',
+  {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  }
+);
+---
+
+<article class="post-card">
+  <div class="post-card-meta">
+    <span>{post.data.category}</span>
+    <span aria-hidden="true">·</span>
+    <time datetime={post.data.pubDate.toISOString()}>
+      {formattedDate}
+    </time>
+  </div>
+
+  <h2>
+    <a href={postURL}>
+      {post.data.title}
+    </a>
+  </h2>
+
+  <p>{post.data.description}</p>
+
+  {post.data.tags.length > 0 && (
+    <div class="post-tags">
+      {post.data.tags.map((tag) => (
+        <span class="tag">{tag}</span>
+      ))}
+    </div>
+  )}
+</article>

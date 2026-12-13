@@ -1,0 +1,84 @@
+
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+import PostCard from '../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection(
+  'blog',
+  ({ data }) => data.draft !== true
+);
+
+const posts = allPosts
+  .sort(
+    (a, b) =>
+      b.data.pubDate.getTime() -
+      a.data.pubDate.getTime()
+  )
+  .slice(0, 3);
+---
+
+<BaseLayout
+  title="Miguel Andrade"
+  description="A blog containing the thoughts of Miguel Andrade."
+>
+  <section class="hero">
+    <img
+      class="profile-image"
+      src={`${import.meta.env.BASE_URL}img/Perfil_cc.webp`}
+      alt="Miguel Andrade"
+      width="160"
+      height="160"
+    />
+
+    <div>
+      <p class="eyebrow">PERSONAL WEBSITE & BLOG</p>
+
+      <h1>Mostly random projects that I try to build</h1>
+
+      <p class="hero-description">
+        Hi there stranger!
+      </p>
+      <p class="hero-description">
+        I'm Miguel Andrade, a software developer living in Portugal.
+      </p>
+      <p class="hero-description">
+        This is a personal blog where I'll try to create articles about random projects of mine.
+      </p>
+      <p class="hero-description">
+        Some will not be related at all to Software Development!
+      </p>
+
+      <div class="hero-links">
+        <a href={`${import.meta.env.BASE_URL}blog/`}>
+          Read the blog →
+        </a>
+
+        <a href={`${import.meta.env.BASE_URL}about/`}>
+          About me
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section latest-posts">
+    <div class="section-heading">
+      <h2>Latest articles</h2>
+
+      <a href={`${import.meta.env.BASE_URL}blog/`}>
+        All articles →
+      </a>
+    </div>
+
+    {posts.length > 0 ? (
+      <div class="post-list">
+        {posts.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </div>
+    ) : (
+      <p>No articles published yet.</p>
+    )}
+  </section>
+</BaseLayout>
