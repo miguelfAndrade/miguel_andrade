@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About | Miguel Andrade"
+  description="About Miguel Andrade, software developer and technology enthusiast."
+>
+  <article class="about-page">
+    <p class="eyebrow">ABOUT ME</p>
+
+    <h1>Hi, I'm Miguel.</h1>
+
+    <p>
+      I'm a software developer from Vila das Aves,
+      Portugal.
+    </p>
+
+    <p>
+      I have a Master's degree in Informatics and
+      Computing Engineering from the Faculty of
+      Engineering of the University of Porto.
+    </p>
+
+    <p>
+      I'm interested in software development,
+      programming languages, graphics programming,
+      web development and technology.
+    </p>
+
+    <section class="content-section">
+      <h2>Education</h2>
+
+      <div class="education-item">
+        <h3>
+          Master's in Informatics and Computing Engineering
+        </h3>
+        <p>
+          Faculty of Engineering, University of Porto
+          · 2021–2023
+        </p>
+      </div>
+
+      <div class="education-item">
+        <h3>
+          Degree in Informatics and Computing Engineering
+        </h3>
+        <p>
+          Faculty of Engineering, University of Porto
+          · 2017–2021
+        </p>
+      </div>
+
+      <div class="education-item">
+        <h3>
+          Degree in Computer Graphics Engineering and Multimedia
+        </h3>
+        <p>
+          Polytechnic Institute of Viana do Castelo
+          · 2014–2017
+        </p>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Technologies</h2>
+
+      <p>
+        JavaScript, Java, C/C++, Python, C#,
+        HTML, CSS, WebGL, MySQL, PostgreSQL,
+        Docker, Git, Bash and PowerShell.
+      </p>
+    </section>
+
+    <section class="content-section">
+      <h2>Languages</h2>
+
+      <p>Portuguese — Native</p>
+      <p>English — Intermediate</p>
+      <p>Spanish — Intermediate</p>
+    </section>
+
+    <section class="content-section">
+      <h2>Curriculum Vitae</h2>
+
+      <a
+        href={`${import.meta.env.BASE_URL}cv/CV_Miguel_Andrade_EN.pdf`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Download my CV →
+      </a>
+    </section>
+  </article>
+</BaseLayout>

@@ -1,46 +1,93 @@
-# Astro Starter Kit: Basics
+# Miguel Andrade - Personal Website
 
-```sh
-npm create astro@latest -- --template basics
+Personal website and blog built with Astro.
+
+## Tech stack
+
+- Astro
+- TypeScript
+- Markdown
+- CSS
+- GitHub Pages
+
+## Development
+
+### Requirements
+
+- Node.js 24
+- npm
+
+### Install dependencies
+
+```bash
+npm install
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+### Start development server
 
-## 🚀 Project Structure
+```bash
+npm run dev
+```
 
-Inside of your Astro project, you'll see the following folders and files:
+### Build the website
+
+```bash
+npm run build
+```
+
+### Preview production build
+
+```bash
+npm run preview
+```
+
+## Project structure
 
 ```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+src/
+├── components/
+├── content/
+│   └── blog/
+├── data/
+├── layouts/
+├── pages/
+└── styles/
+
+public/
+├── cv/
+└── img/
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Writing articles
 
-## 🧞 Commands
+Create a Markdown file inside:
 
-All commands are run from the root of the project, from a terminal:
+`src/content/blog/`
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Example:
 
-## 👀 Want to learn more?
+`src/content/blog/programming/my-article.md`
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Every article must contain:
+
+- title
+- description
+- pubDate
+
+Optional properties:
+
+- updatedDate
+- category
+- tags
+- draft
+
+## Publishing
+
+Push changes to the main branch.
+
+GitHub Actions automatically builds and deploys
+the website to GitHub Pages.
+
+## Website
+
+https://miguelfandrade.github.io/miguel_andrade/

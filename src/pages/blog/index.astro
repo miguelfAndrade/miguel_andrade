@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection(
+  'blog',
+  ({ data }) => data.draft !== true
+);
+
+const sortedPosts = posts.sort(
+  (a, b) =>
+    b.data.pubDate.getTime() -
+    a.data.pubDate.getTime()
+);
+---
+
+<BaseLayout
+  title="Blog | Miguel Andrade"
+  description="Articles about programming, technology, projects and personal experiences."
+>
+  <section class="blog-page">
+    <header class="page-header">
+      <p class="eyebrow">WRITING & NOTES</p>
+
+      <h1>Blog</h1>
+
+      <p>
+        Thoughts, experiences, tutorials and things
+        I've learned along the way.
+      </p>
+    </header>
+
+    <div class="post-list">
+      {sortedPosts.length > 0 ? (
+        sortedPosts.map((post) => (
+          <PostCard post={post} />
+        ))
+      ) : (
+        <p>No articles published yet.</p>
+      )}
+    </div>
+  </section>
+</BaseLayout>

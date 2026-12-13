@@ -1,0 +1,83 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+
+const date = post.data.pubDate.toLocaleDateString(
+  'en-GB',
+  {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }
+);
+
+const updatedDate = post.data.updatedDate?.toLocaleDateString(
+  'en-GB',
+  {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }
+);
+---
+
+<BaseLayout
+  title={`${post.data.title} | Miguel Andrade`}
+  description={post.data.description}
+>
+  <article class="article">
+    <header class="article-header">
+      <a
+        class="back-link"
+        href={`${import.meta.env.BASE_URL}blog/`}
+      >
+        ← Back to blog
+      </a>
+
+      <div class="article-meta">
+        <span>{post.data.category}</span>
+        <span>·</span>
+        <time datetime={post.data.pubDate.toISOString()}>
+          {date}
+        </time>
+      </div>
+
+      <h1>{post.data.title}</h1>
+
+      <p class="article-description">
+        {post.data.description}
+      </p>
+
+      {updatedDate && (
+        <p class="article-updated">
+          Updated on {updatedDate}
+        </p>
+      )}
+
+      {post.data.tags.length > 0 && (
+        <div class="post-tags">
+          {post.data.tags.map((tag) => (
+            <span class="tag">{tag}</span>
+          ))}
+        </div>
+      )}
+    </header>
+
+    <div class="article-content">
+      <slot />
+    </div>
+
+    <footer class="article-footer">
+      <a href={`${import.meta.env.BASE_URL}blog/`}>
+        ← All articles
+      </a>
+    </footer>
+  </article>
+</BaseLayout>

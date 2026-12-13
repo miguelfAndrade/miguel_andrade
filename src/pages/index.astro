@@ -1,11 +1,79 @@
----
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+import PostCard from '../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection(
+  'blog',
+  ({ data }) => data.draft !== true
+);
+
+const posts = allPosts
+  .sort(
+    (a, b) =>
+      b.data.pubDate.getTime() -
+      a.data.pubDate.getTime()
+  )
+  .slice(0, 3);
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout
+  title="Miguel Andrade"
+  description="Personal website and blog of Miguel Andrade."
+>
+  <section class="hero">
+    <img
+      class="profile-image"
+      src={`${import.meta.env.BASE_URL}img/Perfil_cc.webp`}
+      alt="Miguel Andrade"
+      width="160"
+      height="160"
+    />
+
+    <div>
+      <p class="eyebrow">PERSONAL WEBSITE & BLOG</p>
+
+      <h1>Thoughts, ideas & things I've built.</h1>
+
+      <p class="hero-description">
+        Welcome to my personal website!
+
+        I'm Miguel Andrade, a software developer from
+        Portugal interested in technology, programming,
+        personal projects and learning new things.
+      </p>
+
+      <div class="hero-links">
+        <a href={`${import.meta.env.BASE_URL}blog/`}>
+          Read the blog →
+        </a>
+
+        <a href={`${import.meta.env.BASE_URL}about/`}>
+          About me
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section latest-posts">
+    <div class="section-heading">
+      <h2>Latest articles</h2>
+
+      <a href={`${import.meta.env.BASE_URL}blog/`}>
+        All articles →
+      </a>
+    </div>
+
+    {posts.length > 0 ? (
+      <div class="post-list">
+        {posts.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </div>
+    ) : (
+      <p>No articles published yet.</p>
+    )}
+  </section>
+</BaseLayout>
