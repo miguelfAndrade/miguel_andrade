@@ -5,23 +5,60 @@
 :root {
   color-scheme: light;
 
+  /* Backgrounds */
   --background: #ffffff;
   --surface: #f7f7f5;
 
+  /* Text */
   --text: #242424;
   --text-muted: #777777;
 
+  /* UI */
   --border: #e8e8e5;
   --accent: #5656a5;
 
+  /* Typography */
   --font-body: 'Inter', sans-serif;
   --font-heading: 'Newsreader', serif;
   --font-code: 'JetBrains Mono', monospace;
 
+  /* Layout */
   --content-width: 720px;
   --page-width: 1000px;
-
   --radius: 6px;
+}
+
+/* Dark theme */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --background: #171716;
+  --surface: #232321;
+
+  --text: #e9e7e2;
+  --text-muted: #aaa69f;
+
+  --border: #3a3935;
+  --accent: #b7b2ff;
+}
+
+/*
+ * Fallback for visitors with JavaScript disabled.
+ * When JavaScript is available, the theme script sets data-theme.
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    --background: #171716;
+    --surface: #232321;
+
+    --text: #e9e7e2;
+    --text-muted: #aaa69f;
+
+    --border: #3a3935;
+    --accent: #b7b2ff;
+  }
 }
 
 /* --------------------------------
@@ -538,6 +575,51 @@ input {
 }
 
 /* --------------------------------
+   Theme toggle
+-------------------------------- */
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+  padding: 0;
+
+  border: 1px solid var(--border);
+  border-radius: 50%;
+
+  background: transparent;
+  color: var(--text);
+
+  font-size: 1.1rem;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.theme-toggle:hover {
+  background: var(--surface);
+  border-color: var(--accent);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle {
+    transition: none;
+  }
+}
+
+/* --------------------------------
    Responsive design
 -------------------------------- */
 
@@ -598,4 +680,14 @@ input {
     flex-direction: column;
     gap: 10px;
   }
+}
+
+/* --------------------------------
+   Markdown syntax highlighting
+-------------------------------- */
+
+html[data-theme='dark'] .astro-code,
+html[data-theme='dark'] .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
 }

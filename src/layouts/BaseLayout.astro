@@ -33,6 +33,34 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
     <meta name="theme-color" content="#ffffff" />
 
+    <script is:inline>
+      (() => {
+        let savedTheme = null;
+
+        try {
+          savedTheme = localStorage.getItem('site-theme');
+        } catch {
+          // localStorage may be unavailable.
+        }
+
+        const theme =
+          savedTheme === 'light' || savedTheme === 'dark'
+            ? savedTheme
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+
+        document.documentElement.dataset.theme = theme;
+
+        document
+          .querySelector('meta[name="theme-color"]')
+          ?.setAttribute(
+            'content',
+            theme === 'dark' ? '#171716' : '#ffffff'
+          );
+      })();
+    </script>
+
     <link rel="canonical" href={canonicalURL} />
 
     <link

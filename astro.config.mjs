@@ -1,3 +1,4 @@
+
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
@@ -9,4 +10,14 @@ export default defineConfig({
 
   // Generate URLs ending with /
   trailingSlash: 'always',
+
+  // Syntax highlighting
+  markdown: {
+    shikiConfig: {
+      themes: {
+        light: 'github-light',
+        dark: 'github-dark',
+      },
+    },
+  },
 });
