@@ -48,7 +48,6 @@ src/
 ├── components/
 ├── content/
 │   └── blog/
-├── data/
 ├── layouts/
 ├── pages/
 └── styles/
