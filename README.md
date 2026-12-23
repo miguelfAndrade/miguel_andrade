@@ -53,7 +53,6 @@ src/
 └── styles/
 
 public/
-├── cv/
 └── img/
 ```
 
