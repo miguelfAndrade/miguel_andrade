@@ -89,7 +89,6 @@ Use `npm ci` instead of `npm install` when reproducing an environment from the c
 │       └── deploy.yml
 │
 ├── public/
-│   ├── cv/
 │   └── img/
 │
 ├── src/
